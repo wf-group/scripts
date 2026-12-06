@@ -275,6 +275,7 @@ install_dependencies() {
     need "Qt 6 base tools (moc/rcc)"        qt6-base-dev-tools
     need "Qt 6 serial port"                 qt6-serialport-dev libqt6serialport6-dev '~^(lib)?qt6-?serialport[0-9]*-dev$'
     need "Qt 6 multimedia"                  qt6-multimedia-dev libqt6multimedia6-dev '~^(lib)?qt6-?multimedia[0-9]*-dev$'
+    need "Qt 6 WebSockets"                  qt6-websockets-dev libqt6websockets6-dev '~^(lib)?qt6-?websockets[0-9]*-dev$'
 
     # --- Qt 6 multimedia run-time backend (used by the Qt audio backend) ---
     want "Qt 6 multimedia backend plugin"   qt6-multimedia-ffmpeg-plugin qt6-ffmpeg-multimedia-plugin \
@@ -368,9 +369,9 @@ verify_build_env() {
             warn "Qt $qtver is older than 6.4; the build may fail."
         fi
 
-        # wfserver uses: QT += core gui network xml serialport multimedia
+        # wfserver uses: QT += core gui network xml serialport multimedia websockets
         local m
-        for m in QtCore QtGui QtNetwork QtXml QtSerialPort QtMultimedia; do
+        for m in QtCore QtGui QtNetwork QtXml QtSerialPort QtMultimedia QtWebSockets; do
             [[ -d $hdrs/$m ]] || problems+=("Qt module headers missing: $m")
         done
     fi
